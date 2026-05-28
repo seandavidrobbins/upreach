@@ -1,0 +1,5 @@
+company_name,first_name,last_name,email,trade,city,state,employee_count,truck_estimate,on_servicetitan,source
+Summit HVAC Services,Mike,Summit,mike@example.com,hvac,Dallas,TX,52,21,true,manual
+Coastal Air LLC,James,Reed,james@example.com,hvac,Tampa,FL,38,18,true,manual
+Metro Plumbing Co,Rick,Wells,rick@example.com,plumbing,Orlando,FL,33,17,true,manual
+Bright Electric Inc,Sarah,Mitchell,sarah@example.com,electrical,Houston,TX,28,14,true,manual
