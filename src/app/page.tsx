@@ -23,7 +23,7 @@ export default function HomePage() {
             <Link href="/admin" className="btn-primary no-underline">
               Open Dashboard
             </Link>
-            <Link href="/capture" className="btn-secondary no-underline !border-white/20 !text-white hover:!bg-white/10 hover:!text-white">
+            <Link href="/capture" className="btn-secondary no-underline !text-black !border-white/20 hover:!bg-white/10 hover:!text-white">
               View Capture Page
             </Link>
           </div>
@@ -31,7 +31,7 @@ export default function HomePage() {
 
         <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
           {[
-            { label: "Leads sourced", value: "Apollo API" },
+            { label: "Discovery sources", value: "Apollo + Maps" },
             { label: "Personalization", value: "LLM" },
             { label: "Sequence", value: "2-step email" },
             { label: "Conversion", value: "ST Tenant ID" },
@@ -52,7 +52,7 @@ export default function HomePage() {
           </h2>
           <div className="grid gap-6 md:grid-cols-5">
             {[
-              { n: "01", title: "Source", desc: "Apollo finds ICP owners in TX & FL" },
+              { n: "01", title: "Source", desc: "Apollo + Google Places builds company universe" },
               { n: "02", title: "Personalize", desc: "Unique opener per company" },
               { n: "03", title: "Sequence", desc: "Initial email + follow-up via Resend" },
               { n: "04", title: "Capture", desc: "Prospect submits ServiceTitan ID" },

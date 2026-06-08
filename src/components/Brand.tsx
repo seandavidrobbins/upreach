@@ -48,7 +48,7 @@ export function Header({ dark = false }: { dark?: boolean }) {
           >
             Capture
           </Link>
-          <Link href="/admin" className="btn-primary !py-2 !px-4 !text-sm no-underline">
+          <Link href="/admin" className="btn-primary !py-2 !px-4 !text-sm no-underline hover:!text-white">
             Get Started
           </Link>
         </nav>

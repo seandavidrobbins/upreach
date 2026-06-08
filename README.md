@@ -4,8 +4,9 @@ Outbound automation for home services companies on ServiceTitan. UpReach sources
 
 ## Features
 
-- **Lead sourcing** — Apollo API (technographic + ICP filters) or CSV import
-- **ICP scoring** — weighted fit score at import (trade, size, geo, ServiceTitan)
+- **Multi-source discovery** — Apollo API + Google Places geo-grid across 177 US cities
+- **ServiceTitan verification** — multi-page website crawler with 10+ signal patterns and confidence scoring
+- **ICP scoring** — weighted fit score at import (trade, size, geo, Google reviews, ST confirmation)
 - **Personalization** — LLM-generated openers per prospect (Anthropic)
 - **Email sequence** — initial outreach + follow-up via Resend
 - **Capture** — tokenized landing pages for ServiceTitan tenant ID submission
@@ -39,6 +40,7 @@ Open [http://localhost:3000](http://localhost:3000)
 | `DATABASE_URL` | Yes | SQLite path (default in `.env.example`) |
 | `ANTHROPIC_API_KEY` | No | Personalized openers (template fallback if unset) |
 | `APOLLO_API_KEY` | No | Live lead sourcing from Apollo |
+| `GOOGLE_PLACES_API_KEY` | No | Google Places geo-grid discovery + review enrichment |
 | `RESEND_API_KEY` | No | Outbound email delivery |
 | `FROM_EMAIL` | If using Resend | Sender address |
 | `SENDER_NAME` | No | Email signature (default: UpSmith Team) |
@@ -48,14 +50,23 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## Lead sourcing
 
-Apollo search filters (`src/lib/apollo.ts`):
-
-- Trades: HVAC, plumbing, electrical (keyword tags)
-- Titles: owner, president, GM, founder
-- Company size: 15–50 and 20–80 employees
-- Geo: Texas and Florida (configurable)
-- Technographic: `servicetitan`
+**Apollo API** (`src/lib/apollo.ts`) — narrower but includes verified emails and contact names:
+- Trades: HVAC, plumbing, electrical
+- Titles: owner, president, GM, founder, co-owner
+- Company size: 10–200 employees
+- Geo: United States and Canada
 - Email status: verified or likely to engage
+
+**Google Places geo-grid** (`src/lib/places.ts`, `src/app/api/batch/discover-places/`) — broadest coverage:
+- Searches 177 US cities × 3 trades × trade-specific keywords
+- Each result is enriched with Place Details (website URL + phone)
+- Stores discovered companies with placeholder contact info; enrich contacts via Apollo after ST verification
+- Deduplicates by `placesId` and `(companyName, city)`
+
+**ServiceTitan verification** (`src/lib/stverify.ts`):
+- Crawls homepage + 15 booking/scheduling/careers subpages per company
+- 10+ signal patterns (myservicetitan.com subdomains, scheduler/booking/static/api/cdn domains, "powered by ServiceTitan", plain-text mentions)
+- Returns confidence score (0–100) alongside binary `verified` flag
 
 CSV import uses the format in `data/sample-leads.csv`.
 
@@ -67,7 +78,7 @@ CSV import uses the format in `data/sample-leads.csv`.
 
 ## Stack
 
-Next.js 15 · Prisma · SQLite · Anthropic · Apollo · Resend
+Next.js 15 · Prisma · SQLite · Anthropic · Apollo · Google Places · Resend
 
 ## License
 
